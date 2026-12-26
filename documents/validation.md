@@ -26,7 +26,7 @@ No other Studio IV software is known.
 
 ## On the board
 
-At full speed, 61 frames a second. It takes about 4% of core 0. Turbo makes the CDP1802 about 32 times as fast, and flat out it is 43 times real speed. The pattern, the test cartridge, both games, the list, and the screen that asks for the ROM were seen.
+At full speed, 61 frames a second. It takes about 4% of core 0. Turbo makes the CDP1802 about 32 times as fast, and flat out it is 43 times real speed. The pattern, the test cartridge, both games, the list, the menu, the debugger, and the screen that asks for the ROM were seen. A tone of 881Hz was measured there.
 
 ## On Windows
 
