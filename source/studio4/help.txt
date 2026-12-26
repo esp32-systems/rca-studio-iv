@@ -1,0 +1,15 @@
+Options :
+  -start <path>    a cartridge (.st4) on the storage
+  -cart <file>     the same, from the PC (-load does it too)
+  -load <f>@<addr> a binary file, put in memory at that address (hex)
+  -turbo           the CPU as fast as it will go
+  -speed <n>       run at n times the speed, 0.25 to 16 ; 0 is flat out
+  -mute            no sound
+  -hold <k>@<a>-<b> hold a keypad's key from a to b milliseconds : L5, RF ...
+  -frames <n>      run for n frames, then close
+  -screenshot <f>  save the display (a PPM file) when it closes
+  -dump <f>        save the 64K that the CPU sees when it closes
+  -samples <f>     save the sound : 16 bit samples, two channels, 48000Hz
+
+Print Screen or F10 is the menu, F7 the cartridges, and Scroll Lock the debugger.
+Ctrl-Escape restarts it. Ctrl-F12 is turbo.
