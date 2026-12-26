@@ -1,6 +1,6 @@
 # Changes
 
-## 26th December 2026 : made again, by the reference design
+## 26th December 2026 : version 1.0
 
 - The menu, the settings, turbo, `control.py`, the debugger's keys, and starting again with the last cartridge.
 - A background that is changed part of the way down a frame is changed there.
