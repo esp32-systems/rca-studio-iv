@@ -1,4 +1,4 @@
 # What could still be done
 
-- The board : it hasn't been tried there.
+- Try a real gamepad on it, and listen to it.
 - Assemble the software again, where there is `asl` : its files are those of the first emulator.

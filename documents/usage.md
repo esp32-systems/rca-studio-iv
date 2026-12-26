@@ -28,7 +28,7 @@ It needs a C compiler, CMake and SDL3. `build/studio4 --help` lists the options.
 
 ## Starting a game
 
-F7 lists the cartridges, which are `.st4` files, with their titles. RETURN starts one. A letter goes to the next name that starts with it. A file in red isn't a good cartridge, and its title says why.
+F7 lists the cartridges, which are `.st4` files, with their titles. RETURN starts one. A letter goes to the next name that starts with it. A file in red isn't a good cartridge, and its title says why. ESC closes the list.
 
 It looks in `/studio4` first. The last cartridge is in again the next time, until "Take it out".
 

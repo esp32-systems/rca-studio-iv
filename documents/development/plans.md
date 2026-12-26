@@ -9,8 +9,8 @@ The RCA Studio IV, for the Olimex ESP32-P4-PC, Linux and Windows, by `/aux/syste
 - [x] The machine, picture, sound, keypads and cartridges, compared with the first emulator's.
 - [x] The menu, settings, turbo and debugger.
 - [x] Its tests, and the documents.
-- [ ] The Windows version.
-- [ ] On the board, at full speed.
+- [x] The Windows version.
+- [x] On the board, at full speed.
 - [ ] Its repository, and version 1.0.
 
 `../todo.md` has what could come after.

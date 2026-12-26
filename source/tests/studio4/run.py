@@ -255,6 +255,8 @@ def Menu(work):
         e.Key("print");a = Frames();time.sleep(0.2);stopped = Frames() == a
         e.Key("print");time.sleep(0.2)
         Check("The machine stops while the menu is open",stopped and Frames() > a)
+        e.Key("f7","esc");time.sleep(0.1);a = Frames();time.sleep(0.2)
+        Check("ESC closes the list that F7 opened",Frames() > a)
         e.Key("f7","g","return");time.sleep(0.2)
         Check("A letter finds a cartridge, which starts",e.Cart() == [ "/studio4/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
         e.Key("f7","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad

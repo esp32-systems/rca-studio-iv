@@ -1,6 +1,6 @@
 # What was tried
 
-On the PC, 26th December 2026. Nobody has listened to it, and no real one was there to compare it with.
+26th December 2026, on the PC unless it says otherwise. Nobody has listened to it, and no real one was there to compare it with.
 
 ## The tests
 
@@ -24,6 +24,17 @@ This was made from an earlier one, `rca-studio-iv`, that worked. The two were ru
 
 No other Studio IV software is known.
 
+## On the board
+
+At full speed, 61 frames a second. It takes about 4% of core 0. Turbo makes the CDP1802 about 32 times as fast, and flat out it is 43 times real speed. The pattern, the test cartridge, both games, the list, and the screen that asks for the ROM were seen.
+
+## On Windows
+
+It was run with Wine. It asks for its ROM if there is none, and Star Swarm's picture and memory were the same as on Linux.
+
 ## Not tried
+
+- A real gamepad. The tests send what one sends.
+- A real Windows PC.
 
 - Making the software's files from its sources, as `asl` isn't on this PC. The files are the first emulator's.

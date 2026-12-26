@@ -2,7 +2,7 @@
 
 For whoever picks this up. Read it first, then `plans.md`.
 
-**It works** on the PC. `../todo.md` has what is left, and `../validation.md` what was tried.
+**It works** on the PC, and on the board at full speed. `../todo.md` has what is left, and `../validation.md` what was tried.
 
 It was made from the first emulator, which is in `/aux/systems/waiting/rca-studio-iv`. **Leave that as it is** : it is the owner's only copy, and has the ROM's listing, which isn't here.
 

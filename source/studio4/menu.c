@@ -85,6 +85,7 @@ static bool wasPaused = false;                                                  
 static int selected = 0;
 static uint8_t keyQueue[KEYS];                                                      // From the keyboard's handler
 static uint32_t keysIn = 0,keysOut = 0;
+static bool isDirect = false;                                                       // F7 opened the list, not the menu
 static bool browsing = false;                                                       // Choosing a file
 static ENTRY *entries = NULL;                                                       // What is in the directory
 static int entryCount,entry,top;                                                    // How many, the one chosen, the first shown
@@ -370,7 +371,7 @@ static void _Draw(void) {
 
 static void _Open(void) {
     if (open) return;
-    open = changed = drawBox = true;browsing = false;selected = 0;message[0] = '\0';
+    open = changed = drawBox = true;browsing = isDirect = false;selected = 0;message[0] = '\0';
     wasPaused = MCHIsPaused();
     MCHPause(true);SNDMute(true);
 }
@@ -398,7 +399,9 @@ static void _BrowseKey(uint8_t code) {
         case KEY_PAGEUP:    entry -= LIST_ROWS;break;
         case KEY_PAGEDOWN:  entry += LIST_ROWS;break;
         case KEY_ENTER: case KEY_KPENTER: _ChooseEntry();break;
-        case KEY_ESC:       browsing = false;break;
+        case KEY_ESC:                                                               // Back to the menu, if it came from there
+            if (isDirect) _Close(); else browsing = false;
+            break;
         default:
             if (code >= KEY_A && code <= KEY_Z) for (int i = 1;i <= entryCount;i++) { // The first name with that letter, or the next
                 const int e = (entry + i) % entryCount;
@@ -441,7 +444,7 @@ bool MENUpdate(void) {
     while (keysOut != __atomic_load_n(&keysIn,__ATOMIC_ACQUIRE)) {
         const uint8_t code = keyQueue[keysOut++ % KEYS];
         if (IS_MENU(code)) { if (open) _Close(); else _Open(); }
-        else if (code == KEY_F7 && !open) { _Open();_Browse(); }
+        else if (code == KEY_F7 && !open) { _Open();_Browse();isDirect = browsing; }
         else if (open) {
             changed = true;message[0] = '\0';
             if (browsing) _BrowseKey(code); else _MenuKey(code);
