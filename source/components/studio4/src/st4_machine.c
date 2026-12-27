@@ -228,6 +228,9 @@ static void _DrawRest(void) {
 }
 
 void KEEPINRAM(MCHRunFrame)(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     const uint64_t before = cpu1802.totalCycles;
     rate = turbo ? turboRate : 1;
     drawing = draw;

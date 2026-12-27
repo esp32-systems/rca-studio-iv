@@ -38,6 +38,7 @@ void DBGSetMachine(const DBGMACHINE *machine);
 void DBGSetIdle(void (*function)(void));                                            // Called all the time while stopped
 void DBGStartStopped(void);                                                         // Start in the debugger (-debug)
 void DBGExecute(uint64_t until);                                                    // Run the CPU to this cycle, or not so far if it is stopped
+void DBGNewFrame(void);                                                             // The machine : a frame begins (CY counts from it)
 bool DBGIsShowing(void);                                                            // The debugger's screen is on the display.
 void DBGStop(void);                                                                 // Stop it now, as Scroll Lock does
 bool DBGIsStopped(void);

@@ -64,11 +64,12 @@ It shows the registers, the program and memory.
 | --- | --- |
 | F1 | Restart |
 | F2 | Go back to where it is |
-| F5 | Run |
-| F6 | Stop |
+| F5, Escape, Scroll Lock | Run |
 | F7 | One instruction |
 | F8 | The same, but all of a routine that it calls |
 | F9 | A breakpoint, or none |
+| 0-9, A-F | The program's address. With Shift, the memory's |
+| Up, Down | The memory, a screenful back or on |
 | Tab | The picture, while it is held |
 
 ## The test cartridge
@@ -87,4 +88,8 @@ It shows both keypads, and a bar of the eight colours. A key that is held is gre
 
 ## Controlling it from the PC
 
-`source/scripts/control.py -h` lists what it can do : copy files, start them, hold keys, take pictures, read memory and measure. `--port tcp:localhost:6565` is for the PC version, started with `-control`.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+
+```
+control.py shot   save the display, as shot.png
+```
