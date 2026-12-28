@@ -8,7 +8,7 @@ The Studio IV needs one. It isn't in the repository, or built in.
 
 - If it is missing, or is the wrong size, the display says so. It starts by itself when it is there.
 - Or send it from the PC to a board that is running, even one that is waiting for it : put it in `build/roms/rca-studio-iv`, then `python3 source/scripts/control.py roms`.
-- **On the PC** the "SD card" is the `-storage` directory, or the one that you are in, so it is `roms/rca-studio-iv/` in that. If it isn't there, `roms/rca-studio-iv/` beside the program is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, or the one that you are in, so it is `rca-studio-iv/system/` in that. If it isn't there, `roms/rca-studio-iv/` beside the program is looked in.
 
 ## What is needed
 
