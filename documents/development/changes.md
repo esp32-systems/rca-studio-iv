@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/rca-studio-iv`** : the ROMs in `/rca-studio-iv/system`, which were in `/roms`. It was `/studio4` for the rest. Move yours, or it won't find them.
 
