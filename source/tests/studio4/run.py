@@ -98,8 +98,8 @@ def Program(name,*parts): Cartridge(name,[ (0x1000,bytes([ 0xAA,0,0x10,6,0x50,0 
 # *******************************************************************************************
 
 def Card(work,rom):                                                                         # A storage directory, with a ROM
-    os.makedirs(os.path.join(work,"roms/rca-studio-iv"))
-    open(os.path.join(work,"roms/rca-studio-iv",ROM),"wb").write(rom)
+    os.makedirs(os.path.join(work,"rca-studio-iv/system"))
+    open(os.path.join(work,"rca-studio-iv/system",ROM),"wb").write(rom)
 
 class Result: pass
 
@@ -247,7 +247,7 @@ def Cartridges(work):
         Check("and " + what,r.code != 0 and ("short" in r.log or "not a" in r.log),r.log)
 
 def Menu(work):
-    os.mkdir(os.path.join(work,"rca-studio-iv"))
+    os.makedirs(os.path.join(work,"rca-studio-iv"),exist_ok = True)
     for f in ("alpha","beta","gamma"): Cartridge(os.path.join(work,"rca-studio-iv",f + ".st4"),[ (0x1000,f.encode()) ],"The " + f)
     open(os.path.join(work,"rca-studio-iv/bad.st4"),"wb").write(b"nothing")
     with Live(work) as e:

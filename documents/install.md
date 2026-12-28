@@ -30,8 +30,8 @@ If you build it yourself, the file is `source/studio4/build/board/p4/firmware.fa
 
 Put the board's SD card in your PC.
 
-1. Make the directories `roms` and, in it, `studio4`. Copy the ROM there : `roms.md`.
-2. Make the directory `studio4`, and copy the `.st4` files from `software` into it.
+1. Make the directories `rca-studio-iv` and, in it, `system`. Copy the ROM into `system` : `roms.md`.
+2. Copy the `.st4` files from `software` into `rca-studio-iv`.
 
 Put the card back in the board and restart it.
 
@@ -52,7 +52,7 @@ sudo usermod -aG dialout $USER
 There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\studio4`. Keep `studio4.exe` and `SDL3.dll` together.
-2. In that folder make the directories `roms` and, in it, `studio4`. Copy the ROM there : `roms.md`.
+2. In that folder make the directories `roms` and, in it, `rca-studio-iv`. Copy the ROM there : `roms.md`.
 3. Double-click `studio4.exe`. With no cartridge you see a moving pattern on blue, and hear a beep.
 
 ### Starting a game

@@ -2,7 +2,7 @@
 
 ## Not released yet
 
-- **Its directories on the SD card have the same name as the project** : `/studio4` is now `/rca-studio-iv`, and `/roms/studio4` is `/roms/rca-studio-iv`. Rename yours, or it won't find your files.
+- **On the SD card, everything is in `/rca-studio-iv`** : the ROMs in `/rca-studio-iv/system`, which were in `/roms`. It was `/studio4` for the rest. Move yours, or it won't find them.
 
 ## 28th December 2026 : version 1.1
 
