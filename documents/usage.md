@@ -30,7 +30,7 @@ It needs a C compiler, CMake and SDL3. `build/studio4 --help` lists the options.
 
 F7 lists the cartridges, which are `.st4` files, with their titles. RETURN starts one. A letter goes to the next name that starts with it. A file in red isn't a good cartridge, and its title says why. ESC closes the list.
 
-It looks in `/studio4` first. The last one chosen here is in again the next time, until "Take it out".
+It looks in `/rca-studio-iv` first. The last one chosen here is in again the next time, until "Take it out".
 
 `software` has Star Swarm (`starswarm.md`), Planet Patrol (`patrol.md`), and a test cartridge.
 
@@ -50,7 +50,7 @@ The left one is `1234`, `QWER`, `ASDF` and `ZXCV`. The right one is `7890`, `UIO
 
 ## The menu
 
-Arrow keys move and change, and RETURN chooses. The machine stops while it is open. What you choose is kept in `studio4.cfg`, which is in `/studio4` on the board.
+Arrow keys move and change, and RETURN chooses. The machine stops while it is open. What you choose is kept in `studio4.cfg`, which is in `/rca-studio-iv` on the board.
 
 - **CDP1802** : "Turbo" gives it all the time that there is. The picture and the tone keep their speed.
 - **Speed** : of everything. It isn't kept.

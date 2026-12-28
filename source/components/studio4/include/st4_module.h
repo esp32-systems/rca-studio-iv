@@ -31,7 +31,7 @@
 #define MCH_MAX_SPEED   (1600)
 #define MCH_MIN_SPEED   (25)
 #define ROM_SIZE        (0x800)
-#define ROM_DIRECTORY   "studio4"
+#define ROM_DIRECTORY   "rca-studio-iv"
 
 //
 //      A line to be drawn. OUT 4 : bits 0-2 are the background, bit 3 makes the foreground white, and bits 4 and 5 turn it on.

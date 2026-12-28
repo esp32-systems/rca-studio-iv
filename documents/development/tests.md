@@ -13,6 +13,6 @@
 - The test cartridge and the games.
 - That the sources make the software's files, if `asl` is there.
 
-**If RCA's ROM is in `build/roms/studio4`**, its pattern is checked too, and the software with it. Those are the first emulator's checks.
+**If RCA's ROM is in `build/roms/rca-studio-iv`**, its pattern is checked too, and the software with it. Those are the first emulator's checks.
 
 `make -C source/components/cpu1802/test` : the CDP1802, 3.2 million checks.

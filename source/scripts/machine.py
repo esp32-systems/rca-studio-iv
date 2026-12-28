@@ -20,10 +20,10 @@ from control import *
 
 NAME = "the Studio IV"
 GREETING = "STUDIO4CONTROL"
-ROMS = "studio4"
+ROMS = "rca-studio-iv"
 HAS = "try turbo sound network profile regs load"
 REGISTERS = ["R{0:X}".format(i) for i in range(16)] + ["D","DF","P","X","T","IE","Q","EF"]
-START_DIRECTORY = "/studio4"
+START_DIRECTORY = "/rca-studio-iv"
 LOAD_AT = None
 
 def Cartridge(link):

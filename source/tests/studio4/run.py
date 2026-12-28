@@ -13,7 +13,7 @@
 #                           it runs a cartridge, sends the picture, counts the timers down and plays the tone. It was written from
 #                           what documents/development/hardware.md says a program can use, and has nothing of RCA's.
 #
-#                           The second part is with RCA's, if it is in build/roms/studio4. Those are the first emulator's checks.
+#                           The second part is with RCA's, if it is in build/roms/rca-studio-iv. Those are the first emulator's checks.
 #
 # *******************************************************************************************
 # *******************************************************************************************
@@ -25,7 +25,7 @@ TOP = os.path.join(HERE,"../../..")
 PROGRAM = os.path.join(TOP,"build/studio4")
 SOFTWARE = os.path.join(TOP,"software")
 ROM = "Studio IV V3 PAL.bin"
-RCA = os.path.join(TOP,"build/roms/studio4",ROM)
+RCA = os.path.join(TOP,"build/roms/rca-studio-iv",ROM)
 sys.path.insert(0,os.path.join(HERE,"../../scripts"))
 CLOCK,FRAME = 3579545,7336                                                                  # Hz, and machine cycles of 8
 MS = FRAME * 8000 / CLOCK
@@ -98,8 +98,8 @@ def Program(name,*parts): Cartridge(name,[ (0x1000,bytes([ 0xAA,0,0x10,6,0x50,0 
 # *******************************************************************************************
 
 def Card(work,rom):                                                                         # A storage directory, with a ROM
-    os.makedirs(os.path.join(work,"roms/studio4"))
-    open(os.path.join(work,"roms/studio4",ROM),"wb").write(rom)
+    os.makedirs(os.path.join(work,"roms/rca-studio-iv"))
+    open(os.path.join(work,"roms/rca-studio-iv",ROM),"wb").write(rom)
 
 class Result: pass
 
@@ -247,9 +247,9 @@ def Cartridges(work):
         Check("and " + what,r.code != 0 and ("short" in r.log or "not a" in r.log),r.log)
 
 def Menu(work):
-    os.mkdir(os.path.join(work,"studio4"))
-    for f in ("alpha","beta","gamma"): Cartridge(os.path.join(work,"studio4",f + ".st4"),[ (0x1000,f.encode()) ],"The " + f)
-    open(os.path.join(work,"studio4/bad.st4"),"wb").write(b"nothing")
+    os.mkdir(os.path.join(work,"rca-studio-iv"))
+    for f in ("alpha","beta","gamma"): Cartridge(os.path.join(work,"rca-studio-iv",f + ".st4"),[ (0x1000,f.encode()) ],"The " + f)
+    open(os.path.join(work,"rca-studio-iv/bad.st4"),"wb").write(b"nothing")
     with Live(work) as e:
         def Frames(): return int(e.link.Command("STATUS").split()[2],16)
         e.Key("print");a = Frames();time.sleep(0.2);stopped = Frames() == a
@@ -258,7 +258,7 @@ def Menu(work):
         e.Key("f7","esc");time.sleep(0.1);a = Frames();time.sleep(0.2)
         Check("ESC closes the list that F7 opened",Frames() > a)
         e.Key("f7","g","return");time.sleep(0.2)
-        Check("A letter finds a cartridge, which starts",e.Cart() == [ "/studio4/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
+        Check("A letter finds a cartridge, which starts",e.Cart() == [ "/rca-studio-iv/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
         e.Key("f7","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad
         Check("A bad one is refused, and the list stays",still == "The gamma" and bad,still)
         e.Key("b","return");time.sleep(0.2)
@@ -267,7 +267,7 @@ def Menu(work):
         twice = e.link.Command("SPEED")
         Check("The menu's speed",twice == "C8",twice)
     text = open(os.path.join(work,"studio4.cfg")).read()
-    Check("What was chosen is kept","cartridge /studio4/beta.st4" in text,text)
+    Check("What was chosen is kept","cartridge /rca-studio-iv/beta.st4" in text,text)
     with Live(work) as e: Check("and is there the next time",e.Cart()[1] == "The beta",str(e.Cart()))
     with Live(work,"-cart",os.path.join(SOFTWARE,"testcart.st4")) as e:
         e.Key("scroll");time.sleep(0.2);a = Frames();time.sleep(0.2);b = Frames();e.Key("scroll");time.sleep(0.2)
@@ -349,6 +349,6 @@ if __name__ == "__main__":
             with tempfile.TemporaryDirectory() as work: Card(work,rom);part(work)
     Do(OwnROM(),(Memory,Picture,Tone,Keypads,Cartridges,Menu,TestCartridge,StarSwarm,PlanetPatrol,Sources))
     if os.path.exists(RCA): print("\nWith RCA's ROM :\n");Do(open(RCA,"rb").read(),(ScreenSaver,TestCartridge,StarSwarm,PlanetPatrol))
-    else: print("(RCA's ROM isn't in build/roms/studio4, so its part wasn't run.)")
+    else: print("(RCA's ROM isn't in build/roms/rca-studio-iv, so its part wasn't run.)")
     print("{0} wrong".format(wrong))
     sys.exit(wrong != 0)

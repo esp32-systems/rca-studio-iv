@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/studio4.cfg"
 #else
-#define DIRECTORY       "/studio4"
-#define FILE_NAME       "/studio4/studio4.cfg"                                                  // The rest of the card is for other things.
+#define DIRECTORY       "/rca-studio-iv"
+#define FILE_NAME       "/rca-studio-iv/studio4.cfg"                                                  // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 #define USUAL_VOLUME    (70)
