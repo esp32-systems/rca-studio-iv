@@ -65,7 +65,13 @@ def StartCommand(link,storage,words,args):
 def PadCommand(link,storage,words,args):
     for keys in words: PressKeypads(link,keys)
 
+def SpeedName(n): return "Flat out" if n == 0 else "{0} times real speed".format(n / 100)  # (It is in hundredths here)
+
+@Command("cores [seconds] [speed]","what each core is doing (default : 10 seconds, real speed)",words = (0,2))
+def CoresCommand(link,storage,words,args):
+    Measure(link,float(words[0]) if words else 10,int(float(words[1]) * 100) if len(words) > 1 else 100,True)
+
 @Command("speed [n]","show or set the speed : 0.25 to 16 times, 0 flat out",words = (0,1))
 def SpeedCommand(link,storage,words,args):
     n = int(link.Command("SPEED",*["{0:X}".format(int(float(w) * 100)) for w in words]),16)
-    print("Flat out" if n == 0 else "{0} times real speed".format(n / 100))
+    print(SpeedName(n))
