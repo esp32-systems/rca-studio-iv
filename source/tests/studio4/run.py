@@ -98,8 +98,8 @@ def Program(name,*parts): Cartridge(name,[ (0x1000,bytes([ 0xAA,0,0x10,6,0x50,0 
 # *******************************************************************************************
 
 def Card(work,rom):                                                                         # A storage directory, with a ROM
-    os.makedirs(os.path.join(work,"rca-studio-iv/system"))
-    open(os.path.join(work,"rca-studio-iv/system",ROM),"wb").write(rom)
+    os.makedirs(os.path.join(work,"systems/roms/rca-studio-iv"))
+    open(os.path.join(work,"systems/roms/rca-studio-iv",ROM),"wb").write(rom)
 
 class Result: pass
 

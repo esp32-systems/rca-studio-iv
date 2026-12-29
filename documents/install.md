@@ -30,8 +30,8 @@ If you build it yourself, the file is `source/studio4/build/board/p4/firmware.fa
 
 Put the board's SD card in your PC.
 
-1. Make the directories `rca-studio-iv` and, in it, `system`. Copy the ROM into `system` : `roms.md`.
-2. Copy the `.st4` files from `software` into `rca-studio-iv`.
+1. Make the directory `systems`, in it `roms`, and in that `rca-studio-iv`. Copy the ROM there : `roms.md`.
+2. Make the directory `rca-studio-iv` at the top, and copy the `.st4` files from `software` into it.
 
 Put the card back in the board and restart it.
 

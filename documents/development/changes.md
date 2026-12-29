@@ -1,12 +1,10 @@
 # Changes
 
-## Since version 1.2
+## 29th December 2026 : version 1.2
 
+- **On the SD card, the ROMs go in `/systems/roms/rca-studio-iv`**, which were in `/roms`. **Everything else is in `/rca-studio-iv`**, which was `/studio4`. Move yours, or it won't find them.
 - **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
-
-## 28th December 2026 : version 1.2
-
-- **On the SD card, everything is in `/rca-studio-iv`** : the ROMs in `/rca-studio-iv/system`, which were in `/roms`. It was `/studio4` for the rest. Move yours, or it won't find them.
+- **The lists of files show everything.** What can't be used here is grey, after the rest.
 
 ## 28th December 2026 : version 1.1
 

@@ -4,11 +4,11 @@ The Studio IV needs one. It isn't in the repository, or built in.
 
 ## Where it goes
 
-**`/rca-studio-iv/system/Studio IV V3 PAL.bin` on the SD card.** Make the two directories, and put it there.
+**`/systems/roms/rca-studio-iv/Studio IV V3 PAL.bin` on the SD card.** Make the two directories, and put it there.
 
 - If it is missing, or is the wrong size, the display says so. It starts by itself when it is there.
 - Or send it from the PC to a board that is running, even one that is waiting for it : put it in `build/roms/rca-studio-iv`, then `python3 source/scripts/control.py roms`.
-- **On the PC** the "SD card" is the `-storage` directory, or the one that you are in, so it is `rca-studio-iv/system/` in that. If it isn't there, `roms/rca-studio-iv/` beside the program is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, or the one that you are in, so it is `systems/roms/rca-studio-iv/` in that. If it isn't there, `roms/rca-studio-iv/` beside the program is looked in.
 
 ## What is needed
 
