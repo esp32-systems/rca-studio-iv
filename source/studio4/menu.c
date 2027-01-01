@@ -9,14 +9,13 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Print Screen or F10 opens it, over the machine's display, and the machine stops (and is silent) while it is open.
+//      Print Screen opens it, over the machine's display, and the machine stops (and is silent) while it is open.
 //
 //          Up, down                        Move
 //          Return                          Do what is chosen, or change it
 //          Left, right                     Change it
-//          Print Screen, F10 or Escape     Close it
+//          Print Screen or Escape          Close it
 //
-//      F7 opens it at the list of cartridges.
 //
 //      The keyboard's handler only puts keys in a queue. They are used by the task that runs the machine, so
 //      nothing changes in the middle of a frame. (From the Jupiter Ace's menu.c.)
@@ -53,7 +52,6 @@
 #define BOX_HEIGHT      ((ROWS + 2) * CELL_HEIGHT)
 #define BOX_X           ((DSP_WIDTH - BOX_WIDTH) / 2)
 #define BOX_Y           ((DSP_HEIGHT - BOX_HEIGHT) / 2)
-#define IS_MENU(code)   ((code) == KEY_SYSRQ || (code) == KEY_F10)
 #define KEYS            (16)                                                        // In the queue, a power of 2
 
 #define COLOUR_BORDER   (0x404040)
@@ -87,7 +85,6 @@ static bool wasPaused = false;                                                  
 static int selected = 0;
 static uint8_t keyQueue[KEYS];                                                      // From the keyboard's handler
 static uint32_t keysIn = 0,keysOut = 0;
-static bool isDirect = false;                                                       // F7 opened the list, not the menu
 static bool browsing = false;                                                       // Choosing a file
 static ENTRY *entries = NULL;                                                       // What is in the directory
 static int entryCount,entry,top;                                                    // How many, the one chosen, the first shown
@@ -395,7 +392,7 @@ static void _Draw(void) {
 
 static void _Open(void) {
     if (open) return;
-    open = changed = drawBox = true;browsing = isDirect = false;selected = 0;message[0] = '\0';
+    open = changed = drawBox = true;browsing = false;selected = 0;message[0] = '\0';
     wasPaused = MCHIsPaused();
     MCHPause(true);SNDMute(true);
 }
@@ -424,7 +421,7 @@ static void _BrowseKey(uint8_t code) {
         case KEY_PAGEDOWN:  entry += LIST_ROWS;break;
         case KEY_ENTER: case KEY_KPENTER: _ChooseEntry();break;
         case KEY_ESC:                                                               // Back to the menu, if it came from there
-            if (isDirect) _Close(); else browsing = false;
+            browsing = false;
             break;
         default:
             if (code >= KEY_A && code <= KEY_Z) for (int i = 1;i <= entryCount;i++) { // The first name with that letter, or the next
@@ -467,8 +464,7 @@ static void _MenuKey(uint8_t code) {
 bool MENUpdate(void) {
     while (keysOut != __atomic_load_n(&keysIn,__ATOMIC_ACQUIRE)) {
         const uint8_t code = keyQueue[keysOut++ % KEYS];
-        if (IS_MENU(code)) { if (open) _Close(); else _Open(); }
-        else if (code == KEY_F7 && !open) { _Open();_Browse();isDirect = browsing; }
+        if (code == KEY_SYSRQ) { if (open) _Close(); else _Open(); }
         else if (open) {
             changed = true;message[0] = '\0';
             if (browsing) _BrowseKey(code); else _MenuKey(code);
@@ -486,9 +482,9 @@ bool MENUpdate(void) {
  * @return     true if it is for the menu, and the machine shouldn't have it.
  */
 bool MENKey(uint8_t code) {
-    if (!open && !IS_MENU(code) && code != KEY_F7) return false;
+    if (!open && code != KEY_SYSRQ) return false;
     #ifdef CPU_DEBUGGER
-    if (DBGIsStopped()) return false;                                               // (F7 is a step there.)
+    if (DBGIsStopped()) return false;
     #endif
     keyQueue[keysIn % KEYS] = code;
     __atomic_store_n(&keysIn,keysIn + 1,__ATOMIC_RELEASE);

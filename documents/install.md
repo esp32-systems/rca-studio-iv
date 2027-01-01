@@ -57,4 +57,4 @@ There is nothing to install: the emulator runs from its own folder.
 
 ### Starting a game
 
-Press F7, choose `software`, and then a game. `usage.md` has more.
+Press Print Screen, then "Cartridge", `software`, and a game. `usage.md` has more.

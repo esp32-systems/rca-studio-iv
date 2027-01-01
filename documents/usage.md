@@ -28,7 +28,7 @@ It needs a C compiler, CMake and SDL3. `build/studio4 --help` lists the options.
 
 ## Starting a game
 
-F7 lists the cartridges, which are `.st4` files, with their titles. RETURN starts one. A letter goes to the next name that starts with it. A file in red isn't a good cartridge, and its title says why. ESC closes the list.
+"Cartridge", in the menu, lists the cartridges, which are `.st4` files, with their titles. RETURN starts one. A letter goes to the next name that starts with it. A file in red isn't a good cartridge, and its title says why. ESC closes the list.
 
 It looks in `/software/rca-studio-iv` first. The last one chosen here is in again the next time, until "Take it out".
 
@@ -38,8 +38,7 @@ It looks in `/software/rca-studio-iv` first. The last one chosen here is in agai
 
 | | |
 | --- | --- |
-| Print Screen, F10 | The menu |
-| F7 | The cartridges |
+| Print Screen | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo |
 | Ctrl-Escape | Restart, as if it was turned off and on |
