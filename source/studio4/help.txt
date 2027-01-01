@@ -11,5 +11,5 @@ Options :
   -dump <f>        save the 64K that the CPU sees when it closes
   -samples <f>     save the sound : 16 bit samples, two channels, 48000Hz
 
-Print Screen or F10 is the menu, F7 the cartridges, and Scroll Lock the debugger.
+Ctrl-F11 is the menu, and Scroll Lock the debugger.
 Ctrl-Escape restarts it. Ctrl-F12 is turbo.

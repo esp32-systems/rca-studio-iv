@@ -9,12 +9,12 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Print Screen opens it, over the machine's display, and the machine stops (and is silent) while it is open.
+//      Ctrl-F11 opens it, over the machine's display, and the machine stops (and is silent) while it is open.
 //
 //          Up, down                        Move
 //          Return                          Do what is chosen, or change it
 //          Left, right                     Change it
-//          Print Screen or Escape          Close it
+//          Ctrl-F11 or Escape          Close it
 //
 //
 //      The keyboard's handler only puts keys in a queue. They are used by the task that runs the machine, so
@@ -399,7 +399,7 @@ static void _Close(void);
  * @return     true if it is for the menu, and the machine shouldn't have it.
  */
 bool MENKey(uint8_t code) {
-    if (!open && code != KEY_SYSRQ) return false;
+    if (!open && code != KEY_MENU) return false;
     #ifdef CPU_DEBUGGER
     if (DBGIsStopped()) return false;
     #endif

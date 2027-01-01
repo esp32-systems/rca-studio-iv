@@ -64,8 +64,10 @@ jobs:
         run: |
           mkdir -p out && cp build/studio4 LICENSE NOTICE documents/*.md out/ && cp -r software out/
           cp -L ~/sdl/lib/libSDL3.so.0 out/
+          cp source/shared/scripts/control.py source/scripts/machine.py out/
           patchelf --set-rpath '$ORIGIN' out/studio4
           out/studio4 --help
+          python3 -B out/control.py -h >/dev/null
           tar czf studio4-linux.tar.gz --transform 's,^out,studio4,' out
       - uses: actions/upload-artifact@v7
         with: { name: studio4-linux, path: studio4-linux.tar.gz, if-no-files-found: error }
@@ -82,6 +84,7 @@ jobs:
         run: |
           make -C source/studio4 windows
           cp LICENSE NOTICE documents/*.md build/windows/ && cp -r software build/windows/
+          cp source/shared/scripts/control.py source/scripts/machine.py build/windows/
       - uses: actions/upload-artifact@v7
         with: { name: studio4-windows, path: build/windows, if-no-files-found: error }
 
@@ -95,7 +98,7 @@ jobs:
       - name: It runs, and asks for its ROM
         shell: bash
         run: |
-          cd studio4 && ./studio4.exe --help
+          cd studio4 && ./studio4.exe --help && python -X utf8 -B control.py -h >/dev/null
           mkdir card && ./studio4.exe -storage card -headless -frames 5 >log.txt 2>&1 && exit 1
           cat log.txt && grep "ROMs are needed" log.txt
 

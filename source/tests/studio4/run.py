@@ -252,18 +252,18 @@ def Menu(work):
     open(os.path.join(work,"software/rca-studio-iv/bad.st4"),"wb").write(b"nothing")
     with Live(work) as e:
         def Frames(): return int(e.link.Command("STATUS").split()[2],16)
-        e.Key("print");a = Frames();time.sleep(0.2);stopped = Frames() == a
-        e.Key("print");time.sleep(0.2)
+        e.Key("ctrl+f11");a = Frames();time.sleep(0.2);stopped = Frames() == a
+        e.Key("ctrl+f11");time.sleep(0.2)
         Check("The machine stops while the menu is open",stopped and Frames() > a)
-        e.Key("print","down","return","esc","print");time.sleep(0.1);a = Frames();time.sleep(0.2)
+        e.Key("ctrl+f11","down","return","esc","ctrl+f11");time.sleep(0.1);a = Frames();time.sleep(0.2)
         Check("ESC closes the list of cartridges",Frames() > a)
-        e.Key("print","down","return","g","return");time.sleep(0.2)
+        e.Key("ctrl+f11","down","return","g","return");time.sleep(0.2)
         Check("A letter finds a cartridge, which starts",e.Cart() == [ "/software/rca-studio-iv/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
-        e.Key("print","down","return","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad
+        e.Key("ctrl+f11","down","return","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad
         Check("A bad one is refused, and the list stays",still == "The gamma" and bad,still)
         e.Key("b","return");time.sleep(0.2)
         Check("The same letter goes to the next",e.Cart()[1] == "The beta",str(e.Cart()))
-        e.Key("print","down","down","down","down","right","print");time.sleep(0.1)
+        e.Key("ctrl+f11","down","down","down","down","right","ctrl+f11");time.sleep(0.1)
         twice = e.link.Command("SPEED")
         Check("The menu's speed",twice == "C8",twice)
     text = open(os.path.join(work,"studio4.cfg")).read()
