@@ -45,7 +45,7 @@
 #define LIST_ROWS       (ROWS - FIRST_ROW - 3)                                      // Of the list of files
 #define MAX_ENTRIES     (512)
 #define TITLE_COLUMN    (18)                                                        // Where cartridges' titles are, in the list
-#define USUAL           "/rca-studio-iv"                                                  // Where they usually are
+#define USUAL           "/software/rca-studio-iv"                                   // Where they usually are
 #define SCALE           (3)                                                         // Pixel size
 #define CELL_WIDTH      (6 * SCALE)                                                 // A character's size
 #define CELL_HEIGHT     (8 * SCALE)

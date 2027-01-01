@@ -258,7 +258,7 @@ def Menu(work):
         e.Key("f7","esc");time.sleep(0.1);a = Frames();time.sleep(0.2)
         Check("ESC closes the list that F7 opened",Frames() > a)
         e.Key("f7","g","return");time.sleep(0.2)
-        Check("A letter finds a cartridge, which starts",e.Cart() == [ "/rca-studio-iv/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
+        Check("A letter finds a cartridge, which starts",e.Cart() == [ "/software/rca-studio-iv/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
         e.Key("f7","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad
         Check("A bad one is refused, and the list stays",still == "The gamma" and bad,still)
         e.Key("b","return");time.sleep(0.2)
@@ -267,7 +267,7 @@ def Menu(work):
         twice = e.link.Command("SPEED")
         Check("The menu's speed",twice == "C8",twice)
     text = open(os.path.join(work,"studio4.cfg")).read()
-    Check("What was chosen is kept","cartridge /rca-studio-iv/beta.st4" in text,text)
+    Check("What was chosen is kept","cartridge /software/rca-studio-iv/beta.st4" in text,text)
     with Live(work) as e: Check("and is there the next time",e.Cart()[1] == "The beta",str(e.Cart()))
     with Live(work,"-cart",os.path.join(SOFTWARE,"testcart.st4")) as e:
         e.Key("scroll");time.sleep(0.2);a = Frames();time.sleep(0.2);b = Frames();e.Key("scroll");time.sleep(0.2)

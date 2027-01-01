@@ -23,7 +23,7 @@ GREETING = "STUDIO4CONTROL"
 ROMS = "rca-studio-iv"
 HAS = "try turbo sound network profile regs load"
 REGISTERS = ["R{0:X}".format(i) for i in range(16)] + ["D","DF","P","X","T","IE","Q","EF"]
-START_DIRECTORY = "/rca-studio-iv"
+START_DIRECTORY = "/software/rca-studio-iv"
 LOAD_AT = None
 
 def Cartridge(link):
