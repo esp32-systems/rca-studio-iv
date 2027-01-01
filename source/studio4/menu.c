@@ -77,7 +77,6 @@ typedef struct {
     char title[CART_TITLE];                                                         // Or what is wrong with it
 } ENTRY;
 
-
 static bool open = false;
 static bool changed = false;                                                        // It needs drawing.
 static bool settingsChanged = false;                                                // They need saving.
@@ -104,12 +103,17 @@ static void _Close(void);
 //
 // *******************************************************************************************
 
-static void _Say(const char *format,...) {
-    va_list args;
-    va_start(args,format);
-    vsnprintf(message,sizeof(message),format,args);
-    va_end(args);
-}
+#define MEN_OWN_Last
+#define MEN_OWN_AddEntry
+#define MEN_OWN_BrowseKey
+#define MEN_OWN_MENKey
+#define MEN_NO_Last
+static const int speeds[] = { 50,MCH_NORMAL,200,400,0 };
+static void _Draw(void);
+static void _Open(void);
+static void _Close(void);
+static void _MenuKey(uint8_t code);
+#include "menu_shared.h"
 
 static void _Reset(void) { _Close();INPRestart(); }
 
@@ -119,7 +123,6 @@ static void _TakeOut(void) {
     INPStartFile("");settingsChanged = true;_Close();
 }
 
-static const int speeds[] = { 50,MCH_NORMAL,200,400,0 };
 #define SPEEDS          ((int)(sizeof(speeds) / sizeof(speeds[0])))
 static void _Speed(char *buffer,int size) {
     const int speed = MCHGetSpeed();
@@ -131,9 +134,6 @@ static void _ChangeSpeed(int direction) {
     while (n < SPEEDS - 1 && speeds[n] != MCHGetSpeed()) n++;                       // (-speed or control.py's may be another.)
     MCHSetSpeed(speeds[(n + direction + SPEEDS) % SPEEDS]);
 }
-
-static void _Volume(char *buffer,int size) { snprintf(buffer,size,"%d%%",SETGetVolume()); }
-static void _ChangeVolume(int direction) { SETSetVolume((SETGetVolume() / 10 * 10 + direction * 10 + 110) % 110); }
 
 static void _Turbo(char *buffer,int size) { snprintf(buffer,size,"%s",MCHGetTurbo() ? "Turbo" : "Real"); }
 static void _ChangeTurbo(int direction) { MCHSetTurbo(!MCHGetTurbo()); }
@@ -185,13 +185,6 @@ static const ITEM items[] = {
 //
 #define NOTHING_IN      "(none)"
 
-static int _Compare(const void *a,const void *b) {
-    const ENTRY *ea = a,*eb = b;
-    if (ea->isDirectory != eb->isDirectory) return ea->isDirectory ? -1 : 1;
-    if (ea->isOther != eb->isOther) return ea->isOther ? 1 : -1;
-    return strcasecmp(ea->name,eb->name);
-}
-
 static bool _IsWanted(const char *name) {
     const char *type = strrchr(name,'.');
     return type != NULL && strcasecmp(type,".st4") == 0;
@@ -202,16 +195,6 @@ static void _AddEntry(const char *name,bool isDirectory) {
     entries[entryCount].isRead = entries[entryCount].isGood = isDirectory || strcmp(name,NOTHING_IN) == 0;
     entries[entryCount].title[0] = '\0';
     entries[entryCount].isOther = false;entries[entryCount++].isDirectory = isDirectory;
-}
-
-/**
- * @brief      Add what is in the directory. All of it is shown, so that one with nothing for this in it doesn't look
- *             empty. What can't be used is grey, after the rest, and doesn't take the last quarter of the room.
- */
-static void _AddFound(const char *name,bool isDirectory,bool isWanted) {
-    if (!isDirectory && !isWanted && entryCount >= MAX_ENTRIES * 3 / 4) return;
-    _AddEntry(name,isDirectory);
-    entries[entryCount - 1].isOther = !isDirectory && !isWanted;
 }
 
 static void _ReadDirectory(void) {
@@ -294,34 +277,6 @@ static void _ChooseEntry(void) {
 //                                         Drawing
 //
 // *******************************************************************************************
-
-static void _Print(int row,int column,const char *s) {
-    for (;*s != '\0' && column < COLUMNS;column++,s++) if (column >= 0) text[row][column] = *s;
-}
-
-/**
- * @brief      Draw a character on the frame buffer.
- */
-static void _DrawCharacter(uint8_t *fb,int column,int row,uint8_t c,uint32_t ink,uint32_t paper) {
-    uint8_t *start = fb + (BOX_Y + (row + 1) * CELL_HEIGHT) * DSP_STRIDE + (BOX_X + (column + 1) * CELL_WIDTH) * DSP_BYTES_PER_PIXEL;
-    const uint8_t *glyph = commonFont + ((c < 0x20 || c > 0x7E ? '?' : c) - 0x20) * 5;
-    for (int line = 0;line < CELL_HEIGHT;line++) {
-        uint8_t *p = start + line * DSP_STRIDE;
-        for (int i = 0;i < CELL_WIDTH;i++) {
-            const bool on = i / SCALE < 5 && (glyph[i / SCALE] & (1 << (line / SCALE)));
-            const uint32_t colour = on ? ink : paper;
-            *p++ = colour;*p++ = colour >> 8;*p++ = colour >> 16;
-        }
-    }
-}
-
-/**
- * @brief      Is a row of the list a file that can't be used ?
- */
-static bool _IsOther(int row) {
-    const int i = top + row - FIRST_ROW;
-    return browsing && row >= FIRST_ROW && row < FIRST_ROW + LIST_ROWS && i < entryCount && entries[i].isOther;
-}
 
 /**
  * @brief      Work out what is shown, and draw it.
@@ -433,46 +388,8 @@ static void _BrowseKey(uint8_t code) {
     if (entry < 0) entry = 0;
 }
 
-/**
- * @brief      A key, when the menu is.
- */
-static void _MenuKey(uint8_t code) {
-    const ITEM *item = &items[selected];
-    int direction = (code == KEY_LEFT) ? -1 : 1;
-    switch (code) {
-        case KEY_UP: case KEY_DOWN:                                                 // Past any gap, and round
-            direction = (code == KEY_UP) ? ITEMS - 1 : 1;
-            do { selected = (selected + direction) % ITEMS; } while (items[selected].name == NULL);
-            break;
-        case KEY_ENTER: case KEY_KPENTER:
-            if (item->choose != NULL) { item->choose();break; }
-            // Fall through : the same as right
-            __attribute__((fallthrough));
-        case KEY_LEFT: case KEY_RIGHT:
-            if (item->change != NULL) { item->change(direction);settingsChanged = true; }
-            break;
-        case KEY_ESC:
-            _Close();break;
-    }
-}
-
-/**
- * @brief      Use any keys pressed, and draw it if it has changed. Call it all the time.
- *
- * @return     true if it is open, so the machine is stopped.
- */
-bool MENUpdate(void) {
-    while (keysOut != __atomic_load_n(&keysIn,__ATOMIC_ACQUIRE)) {
-        const uint8_t code = keyQueue[keysOut++ % KEYS];
-        if (code == KEY_SYSRQ) { if (open) _Close(); else _Open(); }
-        else if (open) {
-            changed = true;message[0] = '\0';
-            if (browsing) _BrowseKey(code); else _MenuKey(code);
-        }
-    }
-    if (open && changed) { changed = false;_Draw(); }
-    return open;
-}
+static void _Close(void);
+#include "menu_keys_shared.h"
 
 /**
  * @brief      A key has been pressed (in the keyboard's handler).
