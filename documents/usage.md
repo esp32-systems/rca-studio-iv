@@ -15,6 +15,7 @@ It needs a C compiler, CMake and SDL3. `build/studio4 --help` lists the options.
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
 | `-start <file>` | A cartridge on the storage |
 | `-cart <file>` | The same, from anywhere on the PC. `-load` does it too |
 | `-load <file>@<address>` | Any file, put in memory at that address, in hexadecimal |
