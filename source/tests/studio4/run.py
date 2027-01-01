@@ -247,19 +247,19 @@ def Cartridges(work):
         Check("and " + what,r.code != 0 and ("short" in r.log or "not a" in r.log),r.log)
 
 def Menu(work):
-    os.makedirs(os.path.join(work,"rca-studio-iv"),exist_ok = True)
-    for f in ("alpha","beta","gamma"): Cartridge(os.path.join(work,"rca-studio-iv",f + ".st4"),[ (0x1000,f.encode()) ],"The " + f)
-    open(os.path.join(work,"rca-studio-iv/bad.st4"),"wb").write(b"nothing")
+    os.makedirs(os.path.join(work,"software/rca-studio-iv"),exist_ok = True)
+    for f in ("alpha","beta","gamma"): Cartridge(os.path.join(work,"software/rca-studio-iv",f + ".st4"),[ (0x1000,f.encode()) ],"The " + f)
+    open(os.path.join(work,"software/rca-studio-iv/bad.st4"),"wb").write(b"nothing")
     with Live(work) as e:
         def Frames(): return int(e.link.Command("STATUS").split()[2],16)
         e.Key("print");a = Frames();time.sleep(0.2);stopped = Frames() == a
         e.Key("print");time.sleep(0.2)
         Check("The machine stops while the menu is open",stopped and Frames() > a)
-        e.Key("f7","esc");time.sleep(0.1);a = Frames();time.sleep(0.2)
-        Check("ESC closes the list that F7 opened",Frames() > a)
-        e.Key("f7","g","return");time.sleep(0.2)
+        e.Key("print","down","return","esc","print");time.sleep(0.1);a = Frames();time.sleep(0.2)
+        Check("ESC closes the list of cartridges",Frames() > a)
+        e.Key("print","down","return","g","return");time.sleep(0.2)
         Check("A letter finds a cartridge, which starts",e.Cart() == [ "/software/rca-studio-iv/gamma.st4","The gamma" ] and e.Peek(0x1000,5) == b"gamma",str(e.Cart()))
-        e.Key("f7","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad
+        e.Key("print","down","return","b","return");time.sleep(0.2);still = e.Cart()[1];bad = Frames();time.sleep(0.1);bad = Frames() == bad
         Check("A bad one is refused, and the list stays",still == "The gamma" and bad,still)
         e.Key("b","return");time.sleep(0.2)
         Check("The same letter goes to the next",e.Cart()[1] == "The beta",str(e.Cart()))
