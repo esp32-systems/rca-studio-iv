@@ -15,4 +15,4 @@
 
 **If RCA's ROM is in `build/roms/rca-studio-iv`**, its pattern is checked too, and the software with it. Those are the first emulator's checks.
 
-`make -C source/components/cpu1802/test` : the CDP1802, 3.2 million checks.
+`make -C source/shared/parts/1802/test` : the CDP1802, 3.2 million checks.
